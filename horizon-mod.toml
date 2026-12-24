@@ -1,0 +1,52 @@
+id = "betterhurtcam"
+name = "BetterHurtCam"
+version = "1.15.0"
+authors = ["uku (original)", "ItsTheLemon (Horizon port)"]
+license = "MIT"
+api = "0.2"
+side = "client"
+namespaces = ["betterhurtcam_ukulib"]
+capabilities = ["registries"]
+description = "Tones down, changes or turns off the camera tilt when you get hurt. Unofficial Horizon port of BetterHurtCam by uku3lig, https://github.com/uku3lig/betterhurtcam."
+credits = "Original mod: BetterHurtCam by uku3lig, https://modrinth.com/mod/betterhurtcam"
+homepage = "https://github.com/ItsTheLemon/horizon-better-hurt-cam"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# MixinGameRenderer.changeBobIntensity on the first rotateDegrees (the death twist), which
+# Horizon's hurt_camera hook does not reach.
+[[native.mixin]]
+id = "bob_matrix_mixin"
+target = "horizon_client::game::fov::Game<'_>::bob_matrix"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/bob_matrix_mixin.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "partial", ty = "f32", value = "partial" },
+]
+
+# Mod Menu's config screen factory: the mod's page in Options > Mods is its own screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to the Mods page.
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
