@@ -8,7 +8,7 @@ A port of the Fabric mod [BetterHurtCam](https://modrinth.com/mod/betterhurtcam)
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![Taking a hit with the softer tilt](screenshots/hurt.jpg)
+![The same hits without and with the mod](screenshots/compare.gif)
 
 ## Download
 
@@ -45,6 +45,9 @@ BetterHurtCam softens the tilt to about a third as soon as you install it. You c
 ## Screenshots
 
 Taken in game with this port, on Minecraft 26.4.1.
+
+![The screen at the moment of a hit: tilted without the mod, almost still with it](screenshots/compare.jpg)
+*The screen at the moment of a hit: tilted without the mod, almost still with it*
 
 ![The settings screen](screenshots/config.jpg)
 *The settings screen*
